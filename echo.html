@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ECHO - a sonar game in the dark | Zon Arcade</title>
+<meta name="description" content="ECHO: you are a tiny light in the dark. Ping to reveal the wraiths, steal the motes, survive. Free browser game.">
+<style>
+html,body{margin:0;height:100%;background:#020308;overflow:hidden;touch-action:none;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100vw;height:100vh}
+#back{position:fixed;top:10px;left:12px;color:#8cf;font-size:14px;text-decoration:none;opacity:.8;z-index:2}
+#mute{position:fixed;top:8px;right:12px;color:#8cf;background:none;border:1px solid #8cf5;border-radius:8px;padding:4px 10px;z-index:2;font-size:14px}
+</style></head><body>
+<a id="back" href="index.html">← Arcade</a><button id="mute">sound on</button>
+<canvas id="c"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');let W,H,DPR;
+function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
+let AC=null,muted=false,delay=null;const mb=document.getElementById('mute');
+mb.onclick=e=>{e.stopPropagation();muted=!muted;mb.textContent=muted?'sound off':'sound on'};mb.onpointerdown=e=>e.stopPropagation();
+function initA(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const d=AC.createDelay(),fb=AC.createGain(),wet=AC.createGain();d.delayTime.value=.23;fb.gain.value=.4;wet.gain.value=.5;d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(AC.destination);delay=d}catch(e){}}
+function snd(f,dur,type,vol,slide,echo){if(muted||!AC)return;const o=AC.createOscillator(),v=AC.createGain();o.type=type||'sine';o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),AC.currentTime+dur);v.gain.value=vol||.1;v.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+dur);o.connect(v);v.connect(AC.destination);if(echo&&delay)v.connect(delay);o.start();o.stop(AC.currentTime+dur)}
+let state='menu',P,wraiths,motes,ripples,parts,score,best=+localStorage.ebest||0,t=0,pingCd=0,tx,ty,shake=0,flash=0,overAt=0,newBest=false,spawnT=0,lastMote=-9,streak=0;
+const PING_CD=1.3,PING_R=420;
+tx=W/2;ty=H/2;
+function reset(){P={x:W/2,y:H/2,vx:0,vy:0};wraiths=[];motes=[];ripples=[];parts=[];score=0;pingCd=0;shake=0;flash=0;spawnT=0;streak=0;tx=W/2;ty=H/2;
+for(let i=0;i<3;i++)addWraith();addMote();addMote()}
+function addWraith(){let x,y;do{x=Math.random()*W;y=Math.random()*H}while(Math.hypot(x-P.x,y-P.y)<220);const a=Math.random()*6.28,s=50+Math.random()*50+Math.min(score*2.5,90);wraiths.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:16+Math.random()*10,seen:0,ph:Math.random()*6})}
+function addMote(){let x,y;do{x=40+Math.random()*(W-80);y=70+Math.random()*(H-120)}while(Math.hypot(x-P.x,y-P.y)<120);motes.push({x,y,ph:Math.random()*6})}
+function burst(x,y,n,hue,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=(.3+Math.random())*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,hue,sz:1+Math.random()*2.5})}}
+function ping(){if(pingCd>0)return;pingCd=PING_CD;ripples.push({x:P.x,y:P.y,r:10});snd(520,.9,'sine',.12,.5,true);snd(1040,.3,'sine',.04,.7,true)}
+function start(){initA();if(AC&&AC.state==='suspended')AC.resume();reset();state='play'}
+function die(){state='over';overAt=performance.now();shake=16;flash=1;burst(P.x,P.y,50,0,220);snd(90,.7,'sawtooth',.2,.3);if(score>best){best=score;localStorage.ebest=best;newBest=true}else newBest=false;
+for(const w of wraiths)w.seen=1.2}
+addEventListener('pointerdown',e=>{e.preventDefault();initA();if(state==='menu'){start();return}if(state==='over'){if(performance.now()-overAt>500)start();return}tx=e.clientX;ty=e.clientY;ping()});
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(state==='play')ping();else if(state==='menu'||(state==='over'&&performance.now()-overAt>500))start()}if(e.key==='m')mb.click()});
+function update(dt){t+=dt;for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;p.l-=dt*1.2}parts=parts.filter(p=>p.l>0);shake*=.9;flash*=.92;
+for(const r of ripples){r.r+=PING_R*dt*1.1}ripples=ripples.filter(r=>r.r<PING_R);
+for(const w of wraiths){w.x+=w.vx*dt;w.y+=w.vy*dt;if(w.x<w.r){w.x=w.r;w.vx=Math.abs(w.vx)}if(w.x>W-w.r){w.x=W-w.r;w.vx=-Math.abs(w.vx)}if(w.y<w.r){w.y=w.r;w.vy=Math.abs(w.vy)}if(w.y>H-w.r){w.y=H-w.r;w.vy=-Math.abs(w.vy)}
+w.seen=Math.max(0,w.seen-dt);for(const r of ripples){const d=Math.hypot(w.x-r.x,w.y-r.y);if(Math.abs(d-r.r)<22+w.r)if(w.seen<1.1)w.seen=1.4}}
+if(state!=='play')return;
+pingCd=Math.max(0,pingCd-dt);
+const dx=tx-P.x,dy=ty-P.y,d=Math.hypot(dx,dy),sp=Math.min(d*7,300);if(d>2){P.vx+=((dx/d)*sp-P.vx)*Math.min(1,dt*10);P.vy+=((dy/d)*sp-P.vy)*Math.min(1,dt*10)}else{P.vx*=.8;P.vy*=.8}
+P.x+=P.vx*dt;P.y+=P.vy*dt;P.x=Math.max(8,Math.min(W-8,P.x));P.y=Math.max(8,Math.min(H-8,P.y));
+for(const w of wraiths){if(Math.hypot(w.x-P.x,w.y-P.y)<w.r+5){die();return}}
+for(let i=motes.length-1;i>=0;i--){const m=motes[i];if(Math.hypot(m.x-P.x,m.y-P.y)<18){motes.splice(i,1);streak=(t-lastMote<4)?streak+1:0;lastMote=t;score+=1+(streak>=2?1:0);burst(m.x,m.y,18,50,140);snd(660*Math.pow(2,[0,2,4,7,9,12][Math.min(streak,5)]/12),.3,'triangle',.12,1,true);addMote();pingCd=Math.max(0,pingCd-.5);
+if(score%3===0||wraiths.length<3+Math.floor(score/4)){if(wraiths.length<14)addWraith()}}}
+if(wraiths.length<3+Math.floor(score/5)&&wraiths.length<14)addWraith();
+}
+function draw(){const sx=shake?(Math.random()-.5)*shake:0,sy=shake?(Math.random()-.5)*shake:0;
+g.fillStyle='#020308';g.fillRect(0,0,W,H);g.save();g.translate(sx,sy);
+// ambient vignette glow around player
+const gl=g.createRadialGradient(P.x,P.y,0,P.x,P.y,170);gl.addColorStop(0,'rgba(120,200,255,.16)');gl.addColorStop(1,'rgba(120,200,255,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+for(const r of ripples){const a=1-r.r/PING_R;g.strokeStyle='rgba(140,210,255,'+a*.8+')';g.lineWidth=2+a*3;g.beginPath();g.arc(r.x,r.y,r.r,0,6.283);g.stroke();g.strokeStyle='rgba(140,210,255,'+a*.25+')';g.lineWidth=10;g.beginPath();g.arc(r.x,r.y,r.r-6,0,6.283);g.stroke()}
+for(const w of wraiths){const near=Math.hypot(w.x-P.x,w.y-P.y)<70&&state==='play';let v=Math.min(1,w.seen)+(near?.35:0);if(state==='over')v=1;if(v<=.01)continue;v=Math.min(1,v);
+g.save();g.translate(w.x,w.y);const wob=1+Math.sin(t*6+w.ph)*.08;g.globalAlpha=v;g.shadowColor='#f35';g.shadowBlur=24;g.fillStyle='#f35';g.beginPath();g.arc(0,0,w.r*wob,0,6.283);g.fill();g.shadowBlur=0;g.fillStyle='#200';g.beginPath();g.arc(-w.r*.3,-w.r*.1,w.r*.18,0,6.283);g.arc(w.r*.3,-w.r*.1,w.r*.18,0,6.283);g.fill();g.restore()}
+for(const m of motes){const s=1+Math.sin(t*4+m.ph)*.2;g.save();g.translate(m.x,m.y);g.fillStyle='#ffe066';g.shadowColor='#ffd23f';g.shadowBlur=18;g.beginPath();g.arc(0,0,6*s,0,6.283);g.fill();g.restore()}
+if(state!=='over'){g.save();g.shadowColor='#8cf';g.shadowBlur=22;g.fillStyle='#fff';g.beginPath();g.arc(P.x,P.y,6,0,6.283);g.fill();g.restore();
+// cooldown ring
+if(state==='play'){const f=1-pingCd/PING_CD;g.strokeStyle=f>=1?'rgba(140,255,200,.8)':'rgba(140,210,255,.35)';g.lineWidth=2;g.beginPath();g.arc(P.x,P.y,14,-Math.PI/2,-Math.PI/2+6.283*f);g.stroke()}}
+for(const p of parts){g.fillStyle='hsla('+p.hue+',100%,65%,'+p.l+')';g.fillRect(p.x,p.y,p.sz,p.sz)}
+g.restore();
+if(flash>.05){g.fillStyle='rgba(255,40,70,'+flash*.3+')';g.fillRect(0,0,W,H)}
+g.textAlign='center';
+if(state==='play'){g.fillStyle='#fff';g.font='700 48px system-ui';g.fillText(score,W/2,70);g.fillStyle='#789';g.font='14px system-ui';g.fillText('BEST '+best,W/2,92);if(streak>=2){g.fillStyle='#ffd23f';g.font='700 18px system-ui';g.fillText('x2 STREAK',W/2,118)}
+if(score<2){g.fillStyle='#cde';g.font='16px system-ui';g.fillText('Move your finger/mouse. TAP to ping and reveal the red wraiths.',W/2,H-50)}}
+if(state==='menu'){g.fillStyle='rgba(2,3,8,.6)';g.fillRect(0,0,W,H);g.fillStyle='#9df';g.shadowColor='#6bf';g.shadowBlur=30;g.font='700 64px system-ui';g.fillText('ECHO',W/2,H/2-50);g.shadowBlur=0;g.fillStyle='#cde';g.font='18px system-ui';g.fillText('You are a tiny light in the dark.',W/2,H/2-8);g.fillText('Wraiths are invisible. Tap to ping and see them.',W/2,H/2+20);g.fillText('Steal the yellow motes. Do not touch red.',W/2,H/2+48);g.fillStyle='#ffd23f';g.font='700 22px system-ui';g.fillText('TAP TO START',W/2,H/2+100);if(best){g.fillStyle='#789';g.font='15px system-ui';g.fillText('Best: '+best,W/2,H/2+130)}}
+if(state==='over'){g.fillStyle='rgba(2,3,8,.55)';g.fillRect(0,0,W,H);g.fillStyle='#f55';g.font='700 38px system-ui';g.fillText('Caught',W/2,H/2-60);g.fillStyle='#fff';g.font='700 72px system-ui';g.fillText(score,W/2,H/2+20);g.font='18px system-ui';g.fillStyle=newBest?'#ffd23f':'#9ab';g.fillText(newBest?'NEW BEST!':'Best '+best,W/2,H/2+52);g.fillStyle='#9df';g.font='700 20px system-ui';g.fillText('TAP TO RETRY',W/2,H/2+100)}}
+reset();let last=performance.now();
+(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;update(dt);draw();requestAnimationFrame(loop)})(last);
+</script></body></html>
