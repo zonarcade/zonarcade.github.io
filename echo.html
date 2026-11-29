@@ -21,8 +21,8 @@ let state='menu',P,wraiths,motes,ripples,parts,score,best=+localStorage.ebest||0
 const PING_CD=1.3,PING_R=420;
 tx=W/2;ty=H/2;
 function reset(){P={x:W/2,y:H/2,vx:0,vy:0};wraiths=[];motes=[];ripples=[];parts=[];score=0;pingCd=0;shake=0;flash=0;spawnT=0;streak=0;tx=W/2;ty=H/2;
-for(let i=0;i<3;i++)addWraith();addMote();addMote()}
-function addWraith(){let x,y;do{x=Math.random()*W;y=Math.random()*H}while(Math.hypot(x-P.x,y-P.y)<220);const a=Math.random()*6.28,s=50+Math.random()*50+Math.min(score*2.5,90);wraiths.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:16+Math.random()*10,seen:0,ph:Math.random()*6})}
+for(let i=0;i<2;i++)addWraith();addMote();addMote();addMote()}
+function addWraith(){let x,y;do{x=Math.random()*W;y=Math.random()*H}while(Math.hypot(x-P.x,y-P.y)<220);const a=Math.random()*6.28,s=50+Math.random()*50+Math.min(score*2,80);wraiths.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:16+Math.random()*10,seen:0,ph:Math.random()*6})}
 function addMote(){let x,y;do{x=40+Math.random()*(W-80);y=70+Math.random()*(H-120)}while(Math.hypot(x-P.x,y-P.y)<120);motes.push({x,y,ph:Math.random()*6})}
 function burst(x,y,n,hue,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=(.3+Math.random())*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,hue,sz:1+Math.random()*2.5})}}
 function ping(){if(pingCd>0)return;pingCd=PING_CD;ripples.push({x:P.x,y:P.y,r:10});snd(520,.9,'sine',.12,.5,true);snd(1040,.3,'sine',.04,.7,true)}
