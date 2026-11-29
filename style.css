@@ -1,0 +1,10 @@
+:root{--bg:#0b1020;--card:#151c33;--ac:#ffd23f;--tx:#e8ecf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;text-align:center}
+header{padding:24px 12px}h1{margin:0;color:var(--ac)}a{color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:14px;padding:20px;text-decoration:none;color:var(--tx);display:block}
+.card b{font-size:1.3em;color:var(--ac)}.card span{display:block;font-size:2.5em}
+canvas,#board{max-width:96vw;background:#000;border-radius:10px;touch-action:none}
+button{background:var(--ac);border:0;border-radius:8px;padding:10px 18px;font-weight:700;margin:6px;cursor:pointer}
+footer{padding:30px;font-size:.85em;opacity:.7}
+.cell{display:inline-block;width:70px;height:70px;line-height:70px;margin:4px;border-radius:8px;background:var(--card);font-size:2em;cursor:pointer;user-select:none}
