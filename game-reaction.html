@@ -1,8 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Reaction Test - Zon Arcade</title><link rel="stylesheet" href="style.css"></head><body><header><h1>Reaction Test</h1><a href="index.html">← All games</a></header>
-<p>Best: <b id=b>-</b> ms</p><div id=pad style="width:min(92vw,400px);height:260px;margin:auto;border-radius:14px;background:#a33;display:flex;align-items:center;justify-content:center;font-size:1.4em;cursor:pointer;user-select:none">Click to start</div>
-<script>
-let st=0,tm,ready=0,best=+localStorage.brt||0;if(best)b.textContent=best;
-pad.onclick=()=>{if(ready){const r=Math.round(performance.now()-st);ready=0;pad.style.background='#25a';pad.textContent=r+' ms. Click to retry';if(!best||r<best){best=r;localStorage.brt=r;b.textContent=r}return}
-if(tm){clearTimeout(tm);tm=0;pad.style.background='#a33';pad.textContent='Too soon! Click to retry';return}
-pad.style.background='#a33';pad.textContent='Wait for green...';tm=setTimeout(()=>{tm=0;ready=1;st=performance.now();pad.style.background='#2a6';pad.textContent='CLICK!'},1000+Math.random()*3000)}
-</script></body></html>
