@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#05030c" />
+<title>SHADOW ARENA</title>
+  <script type="module" crossorigin src="./assets/index-ezLcqVtx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-RFLODBfB.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- ============ MENU ============ -->
+<div id="menu" class="screen">
+  <div class="logo">
+    <div class="logo-main">SHADOW</div>
+    <div class="logo-sub">ARENA</div>
+  </div>
+  <div class="menu-body">
+    <div class="row" id="modeRow">
+      <button class="btn primary" data-mode="bot">VS BOT</button>
+      <button class="btn" data-mode="local">LOCAL 1v1</button>
+      <button class="btn ghost" data-mode="online">ONLINE</button>
+    </div>
+    <div id="diffRow" class="row hidden">
+      <button class="chip" data-diff="easy">EASY</button>
+      <button class="chip sel" data-diff="normal">NORMAL</button>
+      <button class="chip" data-diff="hard">HARD</button>
+    </div>
+    <div id="selectRow" class="row select hidden">
+      <div class="pick">
+        <div class="pick-label" id="p1Label">P1</div>
+        <div class="cards" id="cards1"></div>
+      </div>
+      <div class="pick hidden" id="p2Pick">
+        <div class="pick-label">P2</div>
+        <div class="cards" id="cards2"></div>
+      </div>
+    </div>
+    <button class="btn primary big hidden" id="fightBtn">FIGHT</button>
+    <div class="hint" id="hint">pick a mode</div>
+  </div>
+  <div class="foot">v0.1 &middot; early build</div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div class="bars">
+    <div class="fighter-hud left">
+      <div class="name" id="name1">KAGE</div>
+      <div class="bar"><div class="fill" id="hp1"></div><div class="trail" id="hpt1"></div></div>
+      <div class="meter"><div class="fill" id="mp1"></div></div>
+      <div class="skills" id="sk1"></div>
+    </div>
+    <div class="timer" id="timer">60</div>
+    <div class="fighter-hud right">
+      <div class="name" id="name2">AKARI</div>
+      <div class="bar"><div class="fill" id="hp2"></div><div class="trail" id="hpt2"></div></div>
+      <div class="meter"><div class="fill" id="mp2"></div></div>
+      <div class="skills" id="sk2"></div>
+    </div>
+  </div>
+  <div class="combo hidden" id="combo"><span id="comboNum">0</span><small>HITS</small></div>
+  <div class="announce hidden" id="announce"></div>
+</div>
+
+<!-- ============ TOUCH ============ -->
+<div id="touch" class="hidden">
+  <div class="stick" id="stick"><div class="knob" id="knob"></div></div>
+  <div class="tbtns">
+    <button class="tb" data-act="skill1">S1</button>
+    <button class="tb" data-act="skill2">S2</button>
+    <button class="tb" data-act="skill3">S3</button>
+    <button class="tb big" data-act="ult">ULT</button>
+    <button class="tb" data-act="block">BLK</button>
+    <button class="tb" data-act="kick">KICK</button>
+    <button class="tb big" data-act="punch">PUNCH</button>
+  </div>
+</div>
+
+<!-- ============ END ============ -->
+<div id="over" class="screen hidden">
+  <div class="over-title" id="overTitle">K.O.</div>
+  <div class="over-sub" id="overSub"></div>
+  <div class="row">
+    <button class="btn primary" id="rematchBtn">REMATCH</button>
+    <button class="btn" id="menuBtn">MENU</button>
+  </div>
+</div>
+
+<div id="vig"></div>
+<div id="flash"></div>
+<div id="loading">loading<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
+
+</body>
+</html>
