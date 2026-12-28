@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <meta name="theme-color" content="#05030c" />
 <title>SHADOW ARENA</title>
-  <script type="module" crossorigin src="./assets/index-ezLcqVtx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-RFLODBfB.css">
+  <script type="module" crossorigin src="./assets/index-DpQtMiCV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CPbDx3Gk.css">
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="vig"></div>
 
 <!-- ============ MENU ============ -->
 <div id="menu" class="screen">
@@ -20,17 +21,21 @@
   <div class="menu-body">
     <div class="row" id="modeRow">
       <button class="btn primary" data-mode="bot">VS BOT</button>
+      <button class="btn" data-mode="train">TRAIN</button>
       <button class="btn" data-mode="local">LOCAL 1v1</button>
-      <button class="btn ghost" data-mode="online">ONLINE</button>
     </div>
-    <div id="diffRow" class="row hidden">
-      <button class="chip" data-diff="easy">EASY</button>
-      <button class="chip sel" data-diff="normal">NORMAL</button>
-      <button class="chip" data-diff="hard">HARD</button>
+
+    <div id="brainRow" class="row brains">
+      <button class="chip" data-tactic="rushdown">RUSHDOWN</button>
+      <button class="chip sel" data-tactic="balanced">BALANCED</button>
+      <button class="chip" data-tactic="zoner">ZONER</button>
+      <button class="chip" data-tactic="counter">COUNTER</button>
+      <div class="brain-info" id="brainInfo">untrained</div>
     </div>
-    <div id="selectRow" class="row select hidden">
+
+    <div id="selectRow" class="row select">
       <div class="pick">
-        <div class="pick-label" id="p1Label">P1</div>
+        <div class="pick-label">P1</div>
         <div class="cards" id="cards1"></div>
       </div>
       <div class="pick hidden" id="p2Pick">
@@ -38,10 +43,34 @@
         <div class="cards" id="cards2"></div>
       </div>
     </div>
-    <button class="btn primary big hidden" id="fightBtn">FIGHT</button>
+
+    <button class="btn primary big" id="fightBtn">FIGHT</button>
+    <button class="btn primary big hidden" id="trainBtn">START TRAINING</button>
     <div class="hint" id="hint">pick a mode</div>
   </div>
-  <div class="foot">v0.1 &middot; early build</div>
+  <div class="foot">v0.2 &middot; 2D build</div>
+</div>
+
+<!-- ============ TRAINING PANEL ============ -->
+<div id="trainPanel" class="hidden">
+  <div class="tp-head">TRAINING <span id="tacName">BALANCED</span></div>
+  <div class="tp-grid">
+    <div><b id="tGen">0</b><small>generation</small></div>
+    <div><b id="tMatch">0</b><small>spars</small></div>
+    <div><b id="tFit">0.00</b><small>best fitness</small></div>
+    <div><b id="tImp">0</b><small>upgrades</small></div>
+  </div>
+  <canvas id="tChart" width="260" height="58"></canvas>
+  <div class="row tp-speed">
+    <button class="chip" data-speed="1">1x</button>
+    <button class="chip sel" data-speed="4">4x</button>
+    <button class="chip" data-speed="16">16x</button>
+  </div>
+  <div class="row">
+    <button class="btn small" id="tPause">PAUSE</button>
+    <button class="btn small primary" id="tFight">FIGHT IT</button>
+    <button class="btn small" id="tBack">BACK</button>
+  </div>
 </div>
 
 <!-- ============ HUD ============ -->
@@ -49,14 +78,14 @@
   <div class="bars">
     <div class="fighter-hud left">
       <div class="name" id="name1">KAGE</div>
-      <div class="bar"><div class="fill" id="hp1"></div><div class="trail" id="hpt1"></div></div>
+      <div class="bar"><div class="trail" id="hpt1"></div><div class="fill" id="hp1"></div></div>
       <div class="meter"><div class="fill" id="mp1"></div></div>
       <div class="skills" id="sk1"></div>
     </div>
     <div class="timer" id="timer">60</div>
     <div class="fighter-hud right">
       <div class="name" id="name2">AKARI</div>
-      <div class="bar"><div class="fill" id="hp2"></div><div class="trail" id="hpt2"></div></div>
+      <div class="bar"><div class="trail" id="hpt2"></div><div class="fill" id="hp2"></div></div>
       <div class="meter"><div class="fill" id="mp2"></div></div>
       <div class="skills" id="sk2"></div>
     </div>
@@ -89,7 +118,6 @@
   </div>
 </div>
 
-<div id="vig"></div>
 <div id="flash"></div>
 <div id="loading">loading<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
 
