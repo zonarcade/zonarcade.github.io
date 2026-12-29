@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
 <meta name="theme-color" content="#05030c" />
 <title>SHADOW ARENA</title>
-  <script type="module" crossorigin src="./assets/index-DpQtMiCV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CPbDx3Gk.css">
+  <script type="module" crossorigin src="./assets/index-gwX2dXVF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Qq61grOl.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -71,6 +71,12 @@
     <button class="btn small primary" id="tFight">FIGHT IT</button>
     <button class="btn small" id="tBack">BACK</button>
   </div>
+  <div class="row tp-save">
+    <button class="btn small" id="tSave" title="download every trained brain as a file">SAVE FILE</button>
+    <button class="btn small" id="tLoad" title="load a brain file">LOAD FILE</button>
+    <input type="file" id="tFile" accept="application/json,.json" hidden>
+  </div>
+  <div class="tp-savestate" id="tSaveState">saved to browser only</div>
 </div>
 
 <!-- ============ HUD ============ -->

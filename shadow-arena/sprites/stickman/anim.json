@@ -1,0 +1,136 @@
+{
+ "anims": {
+  "idle": {
+   "frames": 12,
+   "fps": 10,
+   "loop": true,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "walk": {
+   "frames": 16,
+   "fps": 16,
+   "loop": true,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "run": {
+   "frames": 12,
+   "fps": 18,
+   "loop": true,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "jump": {
+   "frames": 22,
+   "fps": 20,
+   "loop": false,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "roll": {
+   "frames": 18,
+   "fps": 20,
+   "loop": false,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "punch_combo": {
+   "frames": 18,
+   "fps": 20,
+   "loop": false,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "high_kick": {
+   "frames": 18,
+   "fps": 20,
+   "loop": false,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "hurt": {
+   "frames": 10,
+   "fps": 18,
+   "loop": false,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "death": {
+   "frames": 22,
+   "fps": 18,
+   "loop": false,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "wave_hand": {
+   "frames": 18,
+   "fps": 16,
+   "loop": true,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "dance": {
+   "frames": 24,
+   "fps": 18,
+   "loop": true,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  },
+  "sit_idle": {
+   "frames": 16,
+   "fps": 10,
+   "loop": true,
+   "cell": 256,
+   "columns": 8,
+   "anchor": [
+    128,
+    216
+   ]
+  }
+ }
+}
